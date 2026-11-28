@@ -1,0 +1,29 @@
+import argparse, statistics, time, requests, json
+
+def run(base, n, iters=10):
+    candidates = [
+        {"applicationId": i, "score": (i * 7) % 100, "gpa": (i % 40) / 10.0,
+         "submittedAt": f"2026-01-{(i % 28) + 1:02d}T09:00:00+03:00"}
+        for i in range(n)
+    ]
+    body = {"seats": 5, "candidates": candidates}
+    times = []
+    for _ in range(iters):
+        t0 = time.perf_counter()
+        r = requests.post(f"{base}/rank", json=body, timeout=60)
+        times.append(time.perf_counter() - t0)
+        assert r.status_code == 200
+    return times
+
+if __name__ == "__main__":
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--base", default="http://127.0.0.1:8081/api/v1")
+    ap.add_argument("--candidates", type=int, default=200)
+    a = ap.parse_args()
+    ts = run(a.base, a.candidates)
+    print(json.dumps({
+        "candidates": a.candidates,
+        "min_ms": round(min(ts) * 1000, 1),
+        "median_ms": round(statistics.median(ts) * 1000, 1),
+        "max_ms": round(max(ts) * 1000, 1),
+    }))
