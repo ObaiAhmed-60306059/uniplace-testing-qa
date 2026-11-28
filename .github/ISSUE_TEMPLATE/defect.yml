@@ -108,9 +108,9 @@ body:
     id: evidence
     attributes:
       label: Screenshot / evidence
-      description: Drag and drop screenshots here.
+      description: Drag and drop screenshots here (can be added later).
     validations:
-      required: true
+      required: false
 
   - type: input
     id: discovered_by
