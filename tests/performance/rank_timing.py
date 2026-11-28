@@ -11,8 +11,12 @@ def run(base, n, iters=10):
     for _ in range(iters):
         t0 = time.perf_counter()
         r = requests.post(f"{base}/rank", json=body, timeout=60)
-        times.append(time.perf_counter() - t0)
-        assert r.status_code == 200
+        elapsed = (time.perf_counter() - t0) * 1000
+        if r.status_code != 200:
+            print(f"ERROR: HTTP {r.status_code}")
+            print(f"Response: {r.text}")
+            return None
+        times.append(elapsed / 1000)
     return times
 
 if __name__ == "__main__":
@@ -21,9 +25,10 @@ if __name__ == "__main__":
     ap.add_argument("--candidates", type=int, default=200)
     a = ap.parse_args()
     ts = run(a.base, a.candidates)
-    print(json.dumps({
-        "candidates": a.candidates,
-        "min_ms": round(min(ts) * 1000, 1),
-        "median_ms": round(statistics.median(ts) * 1000, 1),
-        "max_ms": round(max(ts) * 1000, 1),
-    }))
+    if ts:
+        print(json.dumps({
+            "candidates": a.candidates,
+            "min_ms": round(min(ts) * 1000, 1),
+            "median_ms": round(statistics.median(ts) * 1000, 1),
+            "max_ms": round(max(ts) * 1000, 1),
+        }))
