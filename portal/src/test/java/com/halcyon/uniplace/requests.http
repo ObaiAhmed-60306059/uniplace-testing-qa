@@ -1,0 +1,54 @@
+### Health
+GET http://127.0.0.1:8081/api/v1/health
+
+### #6 — Allowance: monthly cap not applied (OFF-05)
+POST http://127.0.0.1:8081/api/v1/allowance
+Content-Type: application/json
+
+{
+  "monthlyAllowance": 4800,
+  "startDate": "2026-01-01",
+  "endDate": "2026-06-30",
+  "weeklyHours": 35,
+  "lateDays": 0,
+  "transportSupplement": 300,
+  "monthlyCap": 5000,
+  "penaltyRate": 5,
+  "penaltyCap": 20
+}
+
+### #7 — Transport supplement at exactly 30 hours (OFF-05)
+POST http://127.0.0.1:8081/api/v1/allowance
+Content-Type: application/json
+
+{
+  "monthlyAllowance": 4800,
+  "startDate": "2026-01-01",
+  "endDate": "2026-06-30",
+  "weeklyHours": 30,
+  "lateDays": 0,
+  "transportSupplement": 300,
+  "monthlyCap": 5000,
+  "penaltyRate": 5,
+  "penaltyCap": 20
+}
+
+### #1a — /match: student A (no required skills) — expect 0
+POST http://127.0.0.1:8081/api/v1/match
+Content-Type: application/json
+
+{
+  "studentSkills": ["Python"],
+  "requiredSkills": ["Java"],
+  "niceToHaveSkills": []
+}
+
+### #1b — /match: student B (has both required skills) — expect 70
+POST http://127.0.0.1:8081/api/v1/match
+Content-Type: application/json
+
+{
+  "studentSkills": ["Java", "Python"],
+  "requiredSkills": ["Java"],
+  "niceToHaveSkills": []
+}
