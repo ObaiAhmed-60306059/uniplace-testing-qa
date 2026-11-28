@@ -1,20 +1,15 @@
 name: Defect Report
-description: Create a report to help us improve UniPlace
-title: "[DEFECT] "
-labels: ["bug"]
+description: Report a defect found during system testing (INFS4202 - Lab 6)
+title: "[Defect]: "
+labels: ["defect"]
 assignees: []
 body:
-  - type: markdown
-    attributes:
-      value: |
-        Thanks for taking the time to fill out this defect report!
-        
   - type: input
     id: requirement
     attributes:
       label: Requirement Violated
-      description: Type the requirement ID here (e.g., APP-04, SEC-02).
-      placeholder: ex. APP-04
+      description: The requirement ID (e.g., APP-04).
+      placeholder: "ex. APP-04"
     validations:
       required: true
 
@@ -22,105 +17,105 @@ body:
     id: description
     attributes:
       label: Description
-      description: A clear and concise description of what the bug is.
-      placeholder: Describe the defect...
+      description: What is wrong, and why is it a problem?
     validations:
       required: true
 
   - type: textarea
     id: steps
     attributes:
-      label: Steps to Reproduce
-      description: Steps to reproduce the behavior (from a fresh start of the system).
-      placeholder: |
-        1. Reset the system (./start.sh --reset).
-        2. Log in as...
-        3. Click on...
-        4. See error...
-      render: shell
+      label: Steps to reproduce
+      description: Exact actions and test data.
+      value: |
+        1. Go to ...
+        2. ...
+        3. Observe ...
     validations:
       required: true
 
   - type: textarea
     id: expected
     attributes:
-      label: Expected Result
-      description: What did you expect to happen?
+      label: Expected result
+      description: What should happen.
     validations:
       required: true
 
   - type: textarea
     id: actual
     attributes:
-      label: Actual Result
-      description: What actually happened?
+      label: Actual result
+      description: What actually happens.
     validations:
       required: true
 
   - type: dropdown
     id: severity
     attributes:
-      label: Severity
-      description: How severe is this defect?
+      label: Severity (impact)
       options:
-        - Critical
-        - Major
-        - Minor
-        - Enhancement
+        - High - blocks core functionality or the whole app
+        - Medium - a feature is broken but a workaround exists
+        - Low - cosmetic issue or enhancement
     validations:
       required: true
 
   - type: dropdown
     id: priority
     attributes:
-      label: Priority
-      description: How soon should this be fixed?
+      label: Priority (urgency)
       options:
-        - P1
-        - P2
-        - P3
+        - P1 - fix immediately, cannot release
+        - P2 - fix soon, should not release
+        - P3 - can release with the defect
     validations:
       required: true
 
   - type: dropdown
-    id: category
+    id: type
     attributes:
-      label: Category
-      description: What area does this defect affect?
+      label: Type
       options:
-        - functional
-        - integration
-        - state
-        - performance
-        - security
-        - ai
-        - ui
-        - configuration
-        - requirements
-        - tests
+        - Functional
+        - Usability
+        - Compatibility (browser / device)
+        - Performance
+        - Other
+    validations:
+      required: true
+
+  - type: dropdown
+    id: reproducibility
+    attributes:
+      label: Reproducibility
+      options:
+        - Always
+        - Sometimes (intermittent)
+        - Happened once
+    validations:
+      required: true
+
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      description: Browser and version, operating system.
+      placeholder: "e.g., Edge 141 / Windows 11"
     validations:
       required: true
 
   - type: textarea
     id: evidence
     attributes:
-      label: Evidence
-      description: Add screenshots, logs, or failing test names. Drag and drop images here.
-    validations:
-      required: false
-
-  - type: input
-    id: discovered_by
-    attributes:
-      label: Discovered By
-      description: Your name.
+      label: Screenshot / evidence
+      description: Drag and drop screenshots here.
     validations:
       required: true
 
   - type: input
-    id: technique
+    id: discovered_by
     attributes:
-      label: Technique
-      description: The technique and level used to find it (e.g., Black-box API testing).
+      label: Discovered by
+      description: Your name.
     validations:
       required: true
