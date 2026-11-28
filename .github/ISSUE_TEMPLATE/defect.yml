@@ -52,9 +52,10 @@ body:
   - type: dropdown
     id: severity
     attributes:
-      label: Severity (impact)
+      label: Severity
+      description: How severe is this defect based on the UniPlace definitions?
       options:
-        - Critical - Blocks a core function, loses/exposes data, or breaks security
+        - Critical - Blocks a core function, loses or exposes data, or breaks security
         - Major - A requirement is violated with a significant effect
         - Minor - A requirement is violated with a small effect
         - Enhancement - No requirement is violated, but a concrete change would clearly improve an existing function
@@ -64,7 +65,8 @@ body:
   - type: dropdown
     id: priority
     attributes:
-      label: Priority (urgency)
+      label: Priority
+      description: How soon should this be fixed?
       options:
         - P1 - Fix first
         - P2 - Fix soon
@@ -76,6 +78,7 @@ body:
     id: category
     attributes:
       label: Category
+      description: What type of issue is this?
       options:
         - functional
         - integration
