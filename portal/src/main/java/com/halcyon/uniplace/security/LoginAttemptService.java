@@ -24,7 +24,7 @@ public class LoginAttemptService {
 
     @Transactional
     public void failed(String username) {
-        users.findByUsername(username).ifPresent(u -> {
+        users.findByUsername(UserService.normalise(username)).ifPresent(u -> {
             LocalDateTime now = LocalDateTime.now(clock);
             if (u.getLockedUntil() != null && u.getLockedUntil().isAfter(now)) {
                 return;
