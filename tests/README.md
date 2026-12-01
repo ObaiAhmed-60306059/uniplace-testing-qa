@@ -1,6 +1,4 @@
-# Automated Tests - Student 2 (Moeez Moazzam)
+# Automated Tests - Student 2
 
-## Run Feedback Cache Unit Tests
-From `portal`:
-```cmd
+From C:\uniplace\portal, run:
 .\mvnw.cmd test -Dtest=FeedbackCacheTest
