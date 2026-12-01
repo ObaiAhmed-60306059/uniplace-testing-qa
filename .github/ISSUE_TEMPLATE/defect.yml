@@ -72,7 +72,7 @@ body:
       required: true
 
   - type: dropdown
-    id: category
+    id: type
     attributes:
       label: Type
       options:
