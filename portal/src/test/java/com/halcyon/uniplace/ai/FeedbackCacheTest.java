@@ -1,5 +1,6 @@
 package com.halcyon.uniplace.ai;
 
+import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 
 import java.time.Clock;
@@ -37,5 +38,13 @@ class FeedbackCacheTest {
         cache.put(1L, 2L, "letter", RESULT);
         clock.now = clock.now.plusSeconds(601);
         assertTrue(cache.get(1L, 2L, "letter").isEmpty());
+    }
+
+    @Test
+    @Disabled("Reproduces AI-08: FeedbackCache ignores letter content")
+    void differentLetterDoesNotReuseCachedFeedback_AI08() {
+        FeedbackCache cache = new FeedbackCache(Clock.systemUTC());
+        cache.put(1L, 2L, "first motivation letter draft", RESULT);
+        assertTrue(cache.get(1L, 2L, "completely updated motivation letter draft").isEmpty());
     }
 }
