@@ -52,48 +52,44 @@ body:
   - type: dropdown
     id: severity
     attributes:
-      label: Severity (impact)
+      label: Severity
+      description: How severe is this defect based on the UniPlace definitions?
       options:
-        - High - blocks core functionality or the whole app
-        - Medium - a feature is broken but a workaround exists
-        - Low - cosmetic issue or enhancement
+        - Critical - Blocks a core function, loses or exposes data, or breaks security
+        - Major - A requirement is violated with a significant effect
+        - Minor - A requirement is violated with a small effect
+        - Enhancement - No requirement is violated, but a concrete change would clearly improve an existing function
     validations:
       required: true
 
   - type: dropdown
     id: priority
     attributes:
-      label: Priority (urgency)
+      label: Priority
+      description: How soon should this be fixed?
       options:
-        - P1 - fix immediately, cannot release
-        - P2 - fix soon, should not release
-        - P3 - can release with the defect
+        - P1 - Fix first
+        - P2 - Fix soon
+        - P3 - Fix when possible
     validations:
       required: true
 
   - type: dropdown
-    id: type
+    id: category
     attributes:
-      label: Type
+      label: Category
+      description: What type of issue is this?
       options:
-        - Functional
-        - Usability
-        - Compatibility (browser / device)
-        - Performance
-        - Security
-        - AI
-        - Other
-    validations:
-      required: true
-
-  - type: dropdown
-    id: reproducibility
-    attributes:
-      label: Reproducibility
-      options:
-        - Always
-        - Sometimes (intermittent)
-        - Happened once
+        - functional
+        - integration
+        - state
+        - performance
+        - security
+        - ai
+        - ui
+        - configuration
+        - requirements
+        - tests
     validations:
       required: true
 
