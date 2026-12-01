@@ -1,12 +1,6 @@
-# Automated tests
+# Automated Tests - Student 2 (Moeez Moazzam)
 
-This directory contains the black-box and non-functional tests for the Engine and Portal.
-
-## How to run the suites
-
-### 1. Engine API Tests (Black-box)
-Requires the Engine to be running on port 8081.
-```bash
-cd tests/api
-pip install pytest requests
-pytest test_engine_api.py -v
+## Run Feedback Cache Unit Tests
+From `portal`:
+```cmd
+.\mvnw.cmd test -Dtest=FeedbackCacheTest
