@@ -1,4 +1,4 @@
-### Module 1: Engine API 
+### Module 1: Application Processing & Matching
 
 | Test case ID | Requirement | Module | Level | Technique | Preconditions | Steps | Test data | Expected result | Actual result | Status | Automated test | Issue |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -8,7 +8,7 @@
 | TC-ENG-004 | APP-04 | Engine API | Integration | Boundary Value | Engine running | Submit request with empty arrays | Empty skills | Graceful validation | Graceful validation | Pass | (Manual) | - |
 | TC-ENG-005 | PERF-02 | Engine API | Non-Functional | Performance Testing | Engine running | Execute rank timing script | 200 candidates | p95 < 500 ms | ~2200 ms | Fail | rank_timing.py | Performance Finding |
 
-### Module 2: Offers & Applications 
+### Module 2: Offers & Placement Management
 | Test case ID | Requirement | Module | Level | Technique | Preconditions | Steps | Test data | Expected result | Actual result | Status | Automated test | Issue |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | TC-OFF-001 | OFF-03 | Offers | System | State Transition | Student has 2 active applications | Accept offer on first application | N/A | Remaining application automatically withdrawn | Remaining application stays active | Fail | (Manual) | #16 |
@@ -17,7 +17,7 @@
 | TC-OFF-004 | OFF-03 | Offers | System | State Transition | Posting has one seat left | Accept final offer | Last seat | Posting marked FILLED and remaining applications rejected | Posting remains OPEN and applications remain active | Fail | (Manual) | #16 |
 | TC-OFF-005 | OFF-06 | Offers | System | Functional | Accepted internship | View offer statement | N/A | Statement visible | Statement visible | Pass | (Manual) | - |
 
-### Module 3: Notifications & Reports 
+### Module 3: Reporting & Communications
 
 | Test case ID | Requirement | Module | Level | Technique | Preconditions | Steps | Test data | Expected result | Actual result | Status | Automated test | Issue |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
