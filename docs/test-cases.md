@@ -1,4 +1,4 @@
-# Test Cases - Student 1 ([Your name])
+# Test Cases - Student 1 (Khaled Albouchi)
 **Scope:** Authentication, User Management and Security (`USR-01..05`, `SEC-02`, `SEC-03`)
 
 
@@ -115,7 +115,7 @@
   2. POST to Settings without a CSRF token: `curl.exe -i -X POST http://127.0.0.1:8080/coordinator/settings -H "Cookie: JSESSIONID=<value>" -d "<any settings field>=1"`.
   3. For comparison POST without a token to `/coordinator/users/1/unlock`.
 * **Expected Result:** Both requests are refused with HTTP 403.
-* **Actual Result:** Fail (GitHub Issue #21): `SecurityConfig` line 25 calls `csrf.ignoringRequestMatchers("/coordinator/settings/**")`, so Settings has no CSRF protection. The replay result in steps 2 and 3 is TO CONFIRM.
+* **Actual Result:** Fail (GitHub Issue #41): `SecurityConfig` line 25 calls `csrf.ignoringRequestMatchers("/coordinator/settings/**")`, so Settings has no CSRF protection. The replay result in steps 2 and 3 is TO CONFIRM.
 
 ---
 
@@ -130,20 +130,6 @@
 * **Expected Result:** A friendly validation message naming the missing field; no stack trace, class names or framework details.
 * **Actual Result:** Fail (GitHub Issue #14): the page shows "Something went wrong (status 400): Required parameter 'gpa' is not present" and "Technical details" contains the full Java stack trace (`MissingServletRequestParameterException`, Spring and Tomcat classes). Cause: `server.error.include-stacktrace=always`.
 
----
-
-## Requirement traceability
-
-| Requirement | Test cases | Issues found |
-| --- | --- | --- |
-| USR-01 | TC-AUTH-01 | none expected |
-| USR-02 | TC-AUTH-02, TC-AUTH-03 | #__ (password change) |
-| USR-03 | TC-AUTH-04, TC-AUTH-05 | #31 |
-| USR-04 | TC-AUTH-06 | #__ (logout) |
-| USR-05 | TC-AUTH-07, TC-AUTH-08 | #__ (application view), #__ (reports) |
-| SEC-02 | TC-AUTH-09 | #21 |
-| SEC-03 | TC-AUTH-10 | #14 |
-| SEC-05 | TC-AUTH-07, TC-AUTH-08 | same as USR-05 |
 
 
 
