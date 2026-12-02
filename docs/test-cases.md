@@ -1,3 +1,153 @@
+# Test Cases - Student 1 ([Your name])
+**Scope:** Authentication, User Management and Security (`USR-01..05`, `SEC-02`, `SEC-03`)
+
+
+### TC-AUTH-01: Login with Valid and Invalid Credentials
+* **Requirement:** USR-01, USA-01
+* **Technique:** Black-box (Equivalence Partitioning)
+* **Preconditions:** System started with `--reset`; seeded password `Uniplace!2026`.
+* **Steps:**
+  1. Log in as `coordinator`, then `recruiter.qtech`, then `student.amal` (log out between logins).
+  2. On the login page enter `student.amal` with the wrong password `wrong1`.
+  3. Enter an unknown username `nobody1` with any password.
+* **Expected Result:** Step 1: each user reaches the dashboard with the menu of their own role. Steps 2 and 3: login is refused with the same generic message, with no hint about which part was wrong, and no session is created.
+* **Actual Result:** TO EXECUTE. Prediction from `SecurityConfig` failure handler: wrong password and unknown user both redirect to `/login?error=bad`.
+
+---
+
+### TC-AUTH-02: Password Rule When a Coordinator Creates a User
+* **Requirement:** USR-02
+* **Technique:** Black-box (Boundary Value Analysis)
+* **Preconditions:** Logged in as `coordinator`; Users page open.
+* **Steps:**
+  1. Create a Recruiter user with password `Abcdefgh1` (9 characters, has a digit).
+  2. Create a user with password `Abcdefghi1` (10 characters, has a digit).
+  3. Create a user with password `Abcdefghijk` (11 characters, no digit).
+* **Expected Result:** Step 1 is refused with the rule message (at least 10 characters including a digit). Step 2 is accepted. Step 3 is refused (no digit).
+* **Actual Result:** TO EXECUTE. Prediction: Pass (`UserService.create` calls `checkPassword`, which checks length and digit).
+
+---
+
+### TC-AUTH-03: Password Rule When a User Changes Their Password
+* **Requirement:** USR-02
+* **Technique:** Black-box (Equivalence Partitioning, no-digit partition) and White-box code inspection
+* **Preconditions:** Logged in as `student.amal`; the change-password page is open (click the username at the top right).
+* **Steps:**
+  1. Enter current password `Uniplace!2026`, new and repeat `abcdefghijkl` (12 letters, no digit). Submit.
+  2. Repeat with `abcdefg1` (8 characters with a digit).
+  3. Inspect `UserService.changePassword` (lines 71-80) and compare it with `checkPassword`.
+* **Expected Result:** Step 1 is refused because there is no digit (USR-02: the rule applies "when any user changes their password"). Step 2 is refused because it is shorter than 10.
+* **Actual Result:** Fail (GitHub Issue #__ to be filed): only the length is checked, so a password without a digit is accepted ("Password changed."). The same password is refused on the Coordinator's create-user form (TC-AUTH-02).
+
+---
+
+### TC-AUTH-04: Account Locks After 5 Consecutive Failed Logins
+* **Requirement:** USR-03
+* **Technique:** Black-box (Boundary Value Analysis) and State Transition Testing
+* **Preconditions:** `--reset`; target account `student.omar`.
+* **Steps:**
+  1. Enter 4 wrong passwords for `student.omar`, then the correct one: login succeeds and the failure counter resets.
+  2. Log out. Enter 5 wrong passwords in a row (exact username `student.omar`).
+  3. Enter the correct password `Uniplace!2026`.
+  4. As `coordinator`, open Users and read "Locked until" for `student.omar`.
+* **Expected Result:** Step 3 is refused with the lock message ("locked for 15 minutes after 5 failed attempts"). Step 4 shows a time 15 minutes after the 5th failure.
+* **Actual Result:** Partly observed, Pass: after repeated failures the login page showed the lock message and the Users page showed "Locked until 28/11/2026 22:26" (15 minutes later) with an Unlock button. Steps 1 and 2 (the exact 4 / 5 boundary and the counter reset) are TO EXECUTE; the code locks on the 5th failure (`LoginAttemptService`).
+
+---
+
+### TC-AUTH-05: Lockout Cannot Be Bypassed by Changing the Username Case
+* **Requirement:** USR-03
+* **Technique:** Black-box (Equivalence Partitioning on the username input) and White-box code inspection
+* **Preconditions:** `--reset`; target account `student.omar`.
+* **Steps:**
+  1. On the login page enter `STUDENT.OMAR` with a wrong password, 10 times.
+  2. As `coordinator`, open Users and check "Locked until" for `student.omar`.
+  3. Log in as `student.omar` (lower case) with the correct password.
+* **Expected Result:** The account is locked after 5 failures whatever the case typed; step 3 is refused.
+* **Actual Result:** Fail (GitHub Issue #31): failures typed with a different case are not counted, so the account never locks. Cause found in code: `SecurityConfig` passes the raw username to `LoginAttemptService.failed()`, which does not normalise it, while the login itself does.
+
+---
+
+### TC-AUTH-06: Logging Out Invalidates the Session Immediately
+* **Requirement:** USR-04
+* **Technique:** State Transition Testing and Request Replay (black-box)
+* **Preconditions:** `--reset`; logged in as `student.amal`.
+* **Steps:**
+  1. In the browser DevTools copy the value of the `JSESSIONID` cookie.
+  2. Click **Log out**.
+  3. Replay the old cookie: `curl.exe -i http://127.0.0.1:8080/dashboard -H "Cookie: JSESSIONID=<value>"`
+* **Expected Result:** Step 3 returns a redirect to `/login` (the session is dead).
+* **Actual Result:** TO EXECUTE. Prediction: Fail. The Log out button posts to `/account/logout` (`AccountController`), which only deletes the cookie in the browser and does not invalidate the server session. Issue #__ to be filed.
+
+---
+
+### TC-AUTH-07: A Student Cannot Open Another Student's Application
+* **Requirement:** USR-05, SEC-05
+* **Technique:** Black-box (forced browsing, changing the record ID) and White-box code inspection
+* **Preconditions:** `--reset`. As `coordinator`, note the ID of one application of `student.amal` (for example `/applications/57`).
+* **Steps:**
+  1. Log in as `student.omar`.
+  2. Open `http://127.0.0.1:8080/applications/57` (the ID from the preconditions).
+  3. Log in as `recruiter.gulfbank` and open the ID of an application to a QTech Solutions posting.
+* **Expected Result:** The access-denied page in both cases, revealing nothing about the record.
+* **Actual Result:** TO EXECUTE. Prediction: Fail. `ApplicationController.view()` loads and shows the application without calling `guard.assertCanView`. Issue #__ to be filed.
+
+---
+
+### TC-AUTH-08: Coordinator-Only Pages Are Denied to Students and Recruiters
+* **Requirement:** USR-05, SEC-05
+* **Technique:** Black-box (forced browsing by role)
+* **Preconditions:** `--reset`; logged in as `student.amal`, then repeat as `recruiter.qtech`.
+* **Steps:**
+  1. Open each URL directly: `/coordinator/users`, `/coordinator/settings`, `/coordinator/audit`, `/coordinator/outbox`, `/coordinator/tools`, `/coordinator/reports`, `/coordinator/reports/placement.csv`.
+  2. Repeat with no login at all.
+* **Expected Result:** Every URL shows the access-denied page for a Student and a Recruiter, and redirects to the login page when not logged in.
+* **Actual Result:** TO EXECUTE. Prediction: Fail for the last two URLs only. `SecurityConfig` does not list `/coordinator/reports/**` among the Coordinator-only matchers. Issue #__ to be filed.
+
+---
+
+### TC-AUTH-09: CSRF Protection on Forms That Change Data
+* **Requirement:** SEC-02
+* **Technique:** White-box configuration inspection and Request Replay (black-box)
+* **Preconditions:** `--reset`; logged in as `coordinator` (copy the `JSESSIONID` cookie).
+* **Steps:**
+  1. Read `SecurityConfig.filterChain` and look at the `csrf(...)` configuration.
+  2. POST to Settings without a CSRF token: `curl.exe -i -X POST http://127.0.0.1:8080/coordinator/settings -H "Cookie: JSESSIONID=<value>" -d "<any settings field>=1"`.
+  3. For comparison POST without a token to `/coordinator/users/1/unlock`.
+* **Expected Result:** Both requests are refused with HTTP 403.
+* **Actual Result:** Fail (GitHub Issue #21): `SecurityConfig` line 25 calls `csrf.ignoringRequestMatchers("/coordinator/settings/**")`, so Settings has no CSRF protection. The replay result in steps 2 and 3 is TO CONFIRM.
+
+---
+
+### TC-AUTH-10: Error Pages Do Not Reveal Internal Details
+* **Requirement:** SEC-03, USA-01
+* **Technique:** Black-box (Negative Testing) and White-box configuration inspection
+* **Preconditions:** `--reset`; logged in as `coordinator`.
+* **Steps:**
+  1. Open Students, create a new student and submit the empty form.
+  2. On the error page click **Technical details**.
+  3. Inspect `application.properties` (`server.error.include-stacktrace`).
+* **Expected Result:** A friendly validation message naming the missing field; no stack trace, class names or framework details.
+* **Actual Result:** Fail (GitHub Issue #14): the page shows "Something went wrong (status 400): Required parameter 'gpa' is not present" and "Technical details" contains the full Java stack trace (`MissingServletRequestParameterException`, Spring and Tomcat classes). Cause: `server.error.include-stacktrace=always`.
+
+---
+
+## Requirement traceability
+
+| Requirement | Test cases | Issues found |
+| --- | --- | --- |
+| USR-01 | TC-AUTH-01 | none expected |
+| USR-02 | TC-AUTH-02, TC-AUTH-03 | #__ (password change) |
+| USR-03 | TC-AUTH-04, TC-AUTH-05 | #31 |
+| USR-04 | TC-AUTH-06 | #__ (logout) |
+| USR-05 | TC-AUTH-07, TC-AUTH-08 | #__ (application view), #__ (reports) |
+| SEC-02 | TC-AUTH-09 | #21 |
+| SEC-03 | TC-AUTH-10 | #14 |
+| SEC-05 | TC-AUTH-07, TC-AUTH-08 | same as USR-05 |
+
+
+
+
 # Test Cases - Student 2 (Moeez Moazzam)
 **Scope:** Student Profile, Document Uploads, Applications, and AI Assistant (`STU-01..04`, `APP-01..10`, `AI-01..11`)
 
