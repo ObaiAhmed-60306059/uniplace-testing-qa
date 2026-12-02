@@ -1,3 +1,19 @@
+# AI Usage Log — Khaled Albouchi (Student 1)
+
+| Date | Member | Tool and model | Purpose | Prompt summary | Kept | Modified (how) | Rejected (why) |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 29/11 | Khaled Albouchi | Claude (Sonnet 5.5) | Start of my branch and contribution file | Asked for a head start for `Authentication/User-Management` and for my contribution file in Student 4's format. | Branch setup steps; Q4/Q5 structure with three root causes. | Used only issues that exist (#14, #31, #41, and #24/#30 marked as a teammate's); replaced #21 with #41. | Counting defects I had not filed yet. |
+| 30/11 | Khaled Albouchi | Claude (Sonnet 5.5) | Test cases and commit message | Asked for 10 authentication and security test cases traced to USR/SEC IDs, and a commit message. | TC-AUTH-01 to 10 and the commit text. | Filled results only where I had observed them (lockout, stack trace); the rest stayed "to execute". | Overwriting the team's `test-cases.md` with my file. |
+| 01/12 | Khaled Albouchi | Claude (Sonnet 5.5) | Security notes and black-box test script | Asked for `docs/auth/security-notes.md` and a pytest script to collect evidence for the pending items. | Notes structure and risk table; the pytest + requests script (26 tests). | Marked a line **[observed]** only after my run. Script: the control test expected 403 but the Portal answers 405, so it now accepts 403 or 405. | Treating predicted results as observed. |
+| 02/12 | Khaled Albouchi | Claude (Sonnet 5.5) | Running the script and updating files | Pasted the PowerShell and pytest errors, then the run output (15 passed, 11 failed). | Working commands (`python -m pytest`, `Out-File`); updated test cases, notes and contribution file; issue texts. | Saved a clean `evidence-run.txt` and deleted the one that only held the error. Checked the issue steps on the running Portal before filing. | Creating `evidence-run.txt` by hand. |
+| 02/12 | Khaled Albouchi | Claude (Sonnet 5.5) | Notes, test-case matrix and commits | Asked for a code section in the notes, my cases in the team matrix (no new module) and separate commits. | Code evidence C1 to C12 with line references; 11 matrix rows; one commit per file. | Checked line numbers against the repository; used `#XX` for unfiled issues; left other members' rows unchanged. | A separate "Module 4" table; committing `__pycache__`. |
+
+## Reflection
+
+Claude helped me read the Portal code and draft the documents and the test script, and it saved time on pytest and git syntax. I found the defects (#14, #31, #41) by using the Portal, and I ran the script myself and checked the results before changing any **[pending]** tag. Items I have not reproduced are still marked **[pending]** or "Not run".
+
+
+
 # AI Usage Log — Moeez Moazzam (Student 2)
 
 Used Gemini strictly for project-permitted support tasks: understanding system flows, designing test cases, drafting test code, and organizing documentation, with every output checked against the Requirements and the running system.
