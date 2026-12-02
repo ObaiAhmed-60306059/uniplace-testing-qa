@@ -66,11 +66,16 @@ Used Gemini strictly for project-permitted support tasks: understanding system f
 
 | Date | Member | Tool and model | Purpose | Prompt summary | Kept | Modified (how) | Rejected (why) |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| 28/11 | Obai Ahmed | ChatGPT | Generating automated test code | Asked the AI to write the initial boilerplate for the pytest scripts that would test the Engine API endpoints (e.g., how to structure a POST request with `requests`). | Kept the basic `requests` code structure. | Heavily modified: I wrote the specific assertions myself based on the defects I found. The AI only provided the syntax. | Rejected AI suggestions to test endpoints I wasn't assigned to (like Auth). |
+| 28/11 | Obai Ahmed | ChatGPT | Generating automated test code | Asked the AI to write the initial boilerplate for the pytest scripts that would test the Engine API endpoints (e.g., how to structure a POST request with `requests`). | Kept the basic `requests` code structure. | Heavily modified: I wrote the specific assertions myself based on the defects I found. The AI only provided the syntax. | Rejected AI suggestions to test endpoints I wasn't assigned to (like Authentication). |
 | 28/11 | Obai Ahmed | ChatGPT | Python performance script boilerplate | Asked for a basic Python script to measure API latency over multiple iterations. | Kept the `time.perf_counter()` loop structure. | Modified the JSON payload to match the exact `/rank` OpenAPI specification. | Rejected the AI's suggestion to use `unittest` because `pytest` is simpler for this task. |
+| 29/11 | Obai Ahmed | DeepSeek | Defect reporting and issue documentation | Asked DeepSeek to help structure GitHub defect reports according to the project issue template and improve the wording of descriptions, expected results, actual results and reproduction steps. | Kept the overall issue structure and formatting recommendations. | Modified all issue descriptions, reproduction steps, evidence, priority and severity values to match the behaviour observed in the running system and the project requirements. | Rejected suggested root causes and severity ratings that could not be verified through testing or evidence collected from the system. |
 
 ## Reflection
 
-AI was helpful as a coding assistant—specifically for remembering the syntax of Python's `requests` library and setting up the timing loop in the performance script. 
+AI was helpful as both a coding assistant and a documentation assistant.
 
-However, I found the defects myself through manual exploratory testing (using the Portal UI) and reviewing the Requirements document. I then translated my manual findings into automated assertions. The AI did not find the bugs; it only helped me write the Python code to automate the proof that the bugs exist.
+ChatGPT helped with Python syntax for the Engine API automated tests and the performance-testing script. DeepSeek helped improve the structure and clarity of GitHub defect reports so they followed the project issue template consistently.
+
+However, I discovered the defects myself through manual exploratory testing, black-box API testing, integration testing, fault-injection testing, boundary-value testing and by reviewing the Requirements document. I reproduced every defect on the running system before reporting it and collected the supporting evidence myself.
+
+The AI tools did not discover the bugs. Their role was limited to helping write Python code, improve issue documentation and organise defect reports. All final test cases, defect reports, issue severities, priorities, evidence and conclusions were verified and refined manually before submission.
