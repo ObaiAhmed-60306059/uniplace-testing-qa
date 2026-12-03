@@ -53,22 +53,13 @@ def run(base, n, iters=10):
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
-
-    ap.add_argument(
-        "--base",
-        default="http://127.0.0.1:8081/api/v1"
-    )
-
-    ap.add_argument(
-        "--candidates",
-        type=int,
-        default=200
-    )
-
+    ap.add_argument("--base", default="http://127.0.0.1:8081/api/v1")
+    ap.add_argument("--candidates", type=int, default=200)
     a = ap.parse_args()
     ts = run(a.base, a.candidates)
-
     if ts:
+        sorted_ts = sorted(ts)
+        p95_index = int(len(sorted_ts) * 0.95)
         print(json.dumps({
             "candidates": a.candidates,
             "min_ms": round(min(ts) * 1000, 1),
