@@ -73,5 +73,6 @@ if __name__ == "__main__":
             "candidates": a.candidates,
             "min_ms": round(min(ts) * 1000, 1),
             "median_ms": round(statistics.median(ts) * 1000, 1),
+            "p95_ms": round(sorted_ts[p95_index] * 1000, 1),
             "max_ms": round(max(ts) * 1000, 1),
         }))
