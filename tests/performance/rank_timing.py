@@ -19,7 +19,7 @@ import json
 def run(base, n, iters=10):
     candidates = [
         {
-            "applicationId": i,
+            "applicationId": i + 1,
             "score": (i * 7) % 100,
             "gpa": (i % 40) / 10.0,
             "submittedAt": f"2026-01-{(i % 28) + 1:02d}T09:00:00+03:00"
